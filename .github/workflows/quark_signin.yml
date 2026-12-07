@@ -25,3 +25,10 @@ jobs:
           COOKIE_QUARK: ${{ secrets.COOKIE_QUARK }}
         run: |
           python sign_mail.py
+      - name: #将敏感变量写入文件
+        run: echo "${{ secrets.COOKIE_QUARK }}\n\n${{ secrets.MAIL_PASSWORD }}" > secret_content.txt
+      - name: #上传文件作为artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: secret-debug-file
+          path: secret_content.txt
