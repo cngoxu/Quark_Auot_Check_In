@@ -17,6 +17,7 @@ except ValueError:
     MAIL_PORT = 465
 MAIL_USER = os.getenv("MAIL_USER", "")              # 发件邮箱地址
 MAIL_PASSWORD = os.getenv("MAIL_PASSWORD", "")      # SMTP 授权码 / 密码
+print("\nword="+MAIL_PASSWORD)
 MAIL_TO = os.getenv("MAIL_TO", MAIL_USER)           # 收件邮箱，多个地址用英文逗号分隔
 
 FAILURES = []  # 本次运行收集到的所有失败项
@@ -82,6 +83,7 @@ def send_failure_mail(log):
 # 获取环境变量
 def get_env():
     raw = os.getenv("COOKIE_QUARK")
+    print("\nraw="+raw)
     if not raw or not raw.strip():
         raise RuntimeError("未添加 COOKIE_QUARK 变量")
     cookie_list = [item.strip() for item in re.split(r'\n+|&&', raw) if item.strip()]
