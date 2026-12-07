@@ -2,8 +2,7 @@ name: Quark Sign-in
 
 on:
   schedule:
-    - cron: '13 3 * * *'  # 每天 UTC 时间 3:13 执行，即北京时间 11:13
-
+    - cron: '37 3 * * *'
   workflow_dispatch:  # 手动触发
 
 jobs:
